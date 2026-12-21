@@ -89,7 +89,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
     <form className="admin-form" onSubmit={submit}>
       <fieldset>
         <legend>Tag details — type manually, or read from tag photo</legend>
-        <label>Tag photo (auto-fill, staff must confirm)
+        <label>Tag photo — only to auto-fill code/weight, NOT saved as product photo
           <input ref={tagRef} type="file" accept="image/*" onChange={e => ocrTag(e.target.files?.[0])} /></label>
       </fieldset>
       <label>Tag code *<input required value={f.code} onChange={e => set("code", e.target.value)} placeholder="e.g. I26619" /></label>
@@ -104,8 +104,8 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
       <label>Less Weight (g) — optional<input type="number" step="0.001" min="0" value={f.lessWeight} onChange={e => set("lessWeight", e.target.value)} /></label>
       <label><span><input type="checkbox" checked={f.featured} onChange={e => set("featured", e.target.checked)} /> Featured on home page</span></label>
       <fieldset>
-        <legend>Photos &amp; video</legend>
-        <label>Add photos / video<input type="file" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onChange={e => uploadFiles(e.target.files)} /></label>
+        <legend>Product photos &amp; video — these show to customers</legend>
+        <label>Add product photos / video here<input type="file" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onChange={e => uploadFiles(e.target.files)} /></label>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {media.map((m, i) => (
             <span key={i} style={{ textAlign: "center" }}>
