@@ -83,3 +83,12 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .hero-dots{display:flex;gap:.45rem;justify-content:center;margin-top:.8rem}
 .hero-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold2);background:transparent;padding:0}
 .hero-dots button.on{background:var(--gold2);width:24px;border-radius:999px}
+
+/* 3D coverflow hero carousel */
+.coverflow-wrap{margin-top:1.2rem}
+.coverflow{position:relative;height:min(56vh,470px);perspective:1000px;touch-action:pan-y}
+.cf-card{position:absolute;top:0;left:50%;width:min(300px,62vw);border:3px solid var(--gold2);border-radius:18px;overflow:hidden;box-shadow:0 28px 55px rgba(0,0,0,.55);transition:transform .65s ease,opacity .65s ease;background:#2c0812}
+.cf-card img{width:100%;height:min(56vh,470px);object-fit:cover;display:block}
+.cf-center{transform:translateX(-50%) translateZ(70px);z-index:3}
+.cf-left{transform:translateX(-118%) rotateY(26deg) scale(.86);z-index:2;opacity:.92}
+.cf-right{transform:translateX(18%) rotateY(-26deg) scale(.86);z-index:2;opacity:.92}
