@@ -25,7 +25,7 @@ export default function Login() {
         <button className="btn gold" type="submit">{configured ? "Sign In" : "Continue to Demo Admin"}</button>
         {msg && <p className="notice">{msg}</p>}
       </form>
-      <p>Owner/staff accounts are created in Supabase Auth; enable 2-step verification on each account. See README.</p>
+      <p>Owner and staff only. Keep your password private and do not share it on WhatsApp.</p>
     </div>
   );
 }

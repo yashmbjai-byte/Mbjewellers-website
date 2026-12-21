@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import AuthHashRedirect from "@/components/auth-hash";
 import { getCatalogue } from "@/lib/store";
 export const metadata: Metadata = {
   title: "M.B.Jewellers — A Golden Promise for Lifetime",
@@ -13,6 +14,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const { styleGroups, categories } = await getCatalogue();
   return (
     <html lang="en"><body>
+      <AuthHashRedirect />
       <Header groups={styleGroups} categories={categories} />
       <main>{children}</main>
       <Footer />
