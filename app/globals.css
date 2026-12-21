@@ -72,3 +72,14 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .drawer-cat{color:#f3e8cf;padding:.45rem .2rem .45rem .8rem;border-top:1px solid rgba(232,200,119,.14);display:flex;justify-content:space-between}
 .drawer-cat::after{content:"›";color:rgba(232,200,119,.6)}
 .drawer-cat:active,.drawer-style:active{opacity:.7}
+
+/* Hero carousel (swipe / auto-slide, one photo per category) */
+.hero-carousel-wrap{max-width:520px;margin:1.4rem auto 0}
+.hero-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;border:3px solid var(--gold2);box-shadow:0 24px 50px rgba(0,0,0,.5);scrollbar-width:none;background:#2c0812}
+.hero-carousel::-webkit-scrollbar{display:none}
+.hero-slide{flex:0 0 100%;scroll-snap-align:center;position:relative;display:block}
+.hero-slide img{width:100%;height:min(58vh,480px);object-fit:cover;display:block}
+.hero-slide-label{position:absolute;left:50%;transform:translateX(-50%);bottom:.9rem;background:rgba(44,8,18,.82);color:#e8c877;border:1px solid rgba(232,200,119,.6);padding:.35rem 1.1rem;border-radius:999px;font-size:1rem;white-space:nowrap}
+.hero-dots{display:flex;gap:.45rem;justify-content:center;margin-top:.8rem}
+.hero-dots button{width:9px;height:9px;border-radius:50%;border:1px solid var(--gold2);background:transparent;padding:0}
+.hero-dots button.on{background:var(--gold2);width:24px;border-radius:999px}

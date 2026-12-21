@@ -1,12 +1,17 @@
 import Link from "next/link";
-import Image from "next/image";
 import Logo from "@/components/Logo";
 import ProductCard from "@/components/ProductCard";
+import HeroCarousel from "@/components/HeroCarousel";
 import { getCatalogue } from "@/lib/store";
 export default async function Home() {
   const { styleGroups, categories, pieces } = await getCatalogue();
   const featured = pieces.filter(p => p.featured);
-  const heroImgs = featured.map(p => p.media.find(m => m.kind === "image")).filter(Boolean).slice(0, 3);
+  const heroSlides = categories.flatMap(c => {
+    const piece = pieces.find(x => x.categoryId === c.id && x.status === "available" && x.media.some(m => m.kind === "image"))
+      || pieces.find(x => x.categoryId === c.id && x.media.some(m => m.kind === "image"));
+    const img = piece?.media.find(m => m.kind === "image");
+    return img ? [{ url: img.url, label: c.name, href: `/category/${c.slug}` }] : [];
+  });
   const countIn = (catId: string) => pieces.filter(p => p.categoryId === catId).length;
   return (
     <>
@@ -15,9 +20,7 @@ export default async function Home() {
         <h1>M.B.Jewellers</h1>
         <p className="tagline">A Golden Promise for Lifetime</p>
         <p>916 hallmark gold · Temple, Nakshi, Daily-Use Lightweight, Bridal, Men&apos;s &amp; Ladies Jewellery</p>
-        <div className="hero-stage" aria-hidden="true">
-          {heroImgs.map((m, i) => m && <Image key={m.id} src={m.url} alt="" width={420} height={540} className={`hero-card c${i}`} priority={i === 0} />)}
-        </div>
+        <HeroCarousel slides={heroSlides} />
         <div className="chips">
           {styleGroups.map(g => <Link key={g.id} href={`/style/${g.slug}`}>{g.name}</Link>)}
         </div>
