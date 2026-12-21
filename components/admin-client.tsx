@@ -26,19 +26,37 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
   const [media, setMedia] = useState<{ url: string; kind: "image" | "video" }[]>(
     (piece?.media ?? []).map(m => ({ url: m.url, kind: m.kind })));
   const [previews, setPreviews] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(0);
   const tagRef = useRef<HTMLInputElement>(null);
   const set = (k: string, v: string | boolean) => setF(prev => ({ ...prev, [k]: v }));
 
+  async function prepareImage(file: File): Promise<File> {
+    if (!file.type.startsWith("image/")) return file;
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bmp.width * scale); canvas.height = Math.round(bmp.height * scale);
+      canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise<Blob | null>(res => canvas.toBlob(res, "image/jpeg", 0.85));
+      if (blob) return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch { /* fall through with original file */ }
+    return file;
+  }
   async function uploadFiles(files: FileList | null) {
     if (!files) return;
-    for (const file of Array.from(files)) {
-      setPreviews(p => [...p, URL.createObjectURL(file)]);
-      const fd = new FormData(); fd.append("file", file);
-      const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
-      const data = await r.json().catch(() => ({}));
-      if (!r.ok) { setMsg(data.error || "Upload failed"); continue; }
-      if (data.url) setMedia(m => [...m, { url: data.url, kind: data.kind }]);
-      else setMsg(data.note || "File checked.");
+    for (const raw of Array.from(files)) {
+      setUploading(u => u + 1); setMsg("Uploading photo… please wait before saving.");
+      try {
+        const file = await prepareImage(raw);
+        setPreviews(p => [...p, URL.createObjectURL(file)]);
+        const fd = new FormData(); fd.append("file", file);
+        const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) { setMsg(data.error || "Upload failed"); continue; }
+        if (data.url) { setMedia(m => [...m, { url: data.url, kind: data.kind }]); setMsg("Photo uploaded ✓ Now save the piece."); }
+        else setMsg(data.note || "File checked.");
+      } finally { setUploading(u => Math.max(0, u - 1)); }
     }
   }
   async function ocrTag(file: File | undefined) {
@@ -87,7 +105,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
       <label><span><input type="checkbox" checked={f.featured} onChange={e => set("featured", e.target.checked)} /> Featured on home page</span></label>
       <fieldset>
         <legend>Photos &amp; video</legend>
-        <label>Add photos / video<input type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm" onChange={e => uploadFiles(e.target.files)} /></label>
+        <label>Add photos / video<input type="file" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onChange={e => uploadFiles(e.target.files)} /></label>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {media.map((m, i) => (
             <span key={i} style={{ textAlign: "center" }}>
@@ -108,7 +126,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
         <label>Party name<input value={f.partyName} onChange={e => set("partyName", e.target.value)} /></label>
         <label>Stone charges (₹)<input type="number" step="0.01" min="0" value={f.stoneCharges} onChange={e => set("stoneCharges", e.target.value)} /></label>
       </fieldset>
-      <button className="btn gold" type="submit">{piece ? "Save Changes" : "Add Piece"}</button>
+      <button className="btn gold" type="submit" disabled={uploading > 0}>{uploading > 0 ? "Uploading photo…" : piece ? "Save Changes" : "Add Piece"}</button>
       {msg && <p className="notice">{msg}</p>}
     </form>
   );
