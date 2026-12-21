@@ -4,8 +4,9 @@ export default function AuthHashRedirect() {
   useEffect(() => {
     if (window.location.pathname === "/admin/reset-password") return;
     const hash = window.location.hash;
-    if (hash.includes("access_token=") && (hash.includes("type=recovery") || hash.includes("type=invite") || hash.includes("type=signup"))) {
-      window.location.replace(`/admin/reset-password${hash}`);
+    const search = window.location.search;
+    if (hash.includes("access_token=") || hash.includes("error=") || search.includes("code=")) {
+      window.location.replace(`/admin/reset-password${search}${hash}`);
     }
   }, []);
   return null;

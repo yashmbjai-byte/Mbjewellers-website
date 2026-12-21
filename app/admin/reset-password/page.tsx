@@ -15,8 +15,15 @@ export default function ResetPassword() {
       const refresh = params.get("refresh_token");
       const err = params.get("error_description");
       if (err) { setMsg(decodeURIComponent(err)); return; }
-      if (!access || !refresh) { setMsg("This link is missing or expired. Ask for a fresh password email, then open the newest link."); return; }
       const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+      const code = new URLSearchParams(window.location.search).get("code");
+      if (code) {
+        const { error } = await sb.auth.exchangeCodeForSession(code);
+        if (error) { setMsg(error.message); return; }
+        window.history.replaceState(null, "", "/admin/reset-password");
+        setReady(true); setMsg(""); return;
+      }
+      if (!access || !refresh) { setMsg("This link is missing or expired. Ask for a fresh password email, then open the newest link."); return; }
       const { error } = await sb.auth.setSession({ access_token: access, refresh_token: refresh });
       if (error) { setMsg(error.message); return; }
       window.history.replaceState(null, "", "/admin/reset-password");
