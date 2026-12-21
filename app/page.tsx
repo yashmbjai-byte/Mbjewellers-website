@@ -34,11 +34,21 @@ export default async function Home() {
 
       <section className="section">
         <h2>Shop by Category</h2>
-        <div className="cat-grid">
-          {categories.map(c => (
-            <Link key={c.id} href={`/category/${c.slug}`} className="cat-tile">{c.name}
-              <small>{countIn(c.id)} design{countIn(c.id) === 1 ? "" : "s"}</small></Link>
-          ))}
+        <p className="sub">Every category opens its own designs page.</p>
+        <div className="ornament" aria-hidden="true"><span>◆</span></div>
+        <div className="style-cards">
+          {categories.map(c => {
+            const piece = pieces.find(x => x.categoryId === c.id && x.media.some(m => m.kind === "image"));
+            const img = piece?.media.find(m => m.kind === "image");
+            const n = countIn(c.id);
+            return (
+              <Link key={c.id} href={`/category/${c.slug}`} className="style-card"
+                style={img ? { backgroundImage: `linear-gradient(180deg,rgba(44,8,18,.12),rgba(44,8,18,.82)),url(${img.url})` } : undefined}>
+                <span className="style-card-name">{c.name}</span>
+                <span className="style-card-view">VIEW {n} DESIGN{n === 1 ? "" : "S"} ›</span>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
