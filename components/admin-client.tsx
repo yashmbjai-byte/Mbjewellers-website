@@ -28,6 +28,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
   const [previews, setPreviews] = useState<string[]>([]);
   const [uploading, setUploading] = useState(0);
   const tagRef = useRef<HTMLInputElement>(null);
+  const mediaRef = useRef(media); mediaRef.current = media;
   const set = (k: string, v: string | boolean) => setF(prev => ({ ...prev, [k]: v }));
 
   async function prepareImage(file: File): Promise<File> {
@@ -54,7 +55,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
         const r = await fetch("/api/admin/upload", { method: "POST", body: fd });
         const data = await r.json().catch(() => ({}));
         if (!r.ok) { setMsg(data.error || "Upload failed"); continue; }
-        if (data.url) { setMedia(m => [...m, { url: data.url, kind: data.kind }]); setMsg("Photo uploaded ✓ Now save the piece."); }
+        if (data.url) { const next=[...mediaRef.current,{url:data.url,kind:data.kind}]; mediaRef.current=next; setMedia(next); setMsg(`Photo uploaded ✓ (${next.length} photo) Now save the piece.`); }
         else setMsg(data.note || "File checked.");
       } finally { setUploading(u => Math.max(0, u - 1)); }
     }
@@ -79,7 +80,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
     try {
       await adminAction({ action: "upsertPiece", piece: { id: piece?.id, code: f.code, name: f.name, categoryId: f.categoryId,
         status: f.status, purity: f.purity, grossWeight: numOrNull(f.grossWeight), lessWeight: numOrNull(f.lessWeight),
-        netWeight: Number(f.netWeight), featured: f.featured, media,
+        netWeight: Number(f.netWeight), featured: f.featured, media: mediaRef.current,
         partyName: f.partyName.trim() || null, stoneCharges: numOrNull(f.stoneCharges) } });
       setMsg("Piece saved."); router.refresh();
       if (!piece) router.push(`/admin/piece/${encodeURIComponent(f.code)}`);
