@@ -60,3 +60,15 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .notice{background:#eef7ee;border:1px solid #9fce9f;padding:.7rem 1rem;border-radius:10px}
 
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:.7rem}.card{padding:.45rem}.card h3{font-size:.95rem}.section{padding:1.2rem .7rem}.site-header{padding:.35rem .6rem}.lotus{width:40px;height:19px}.logo-mb{font-size:1.05rem}.logo-name{font-size:.85rem}}
+
+/* Luxury menu drawer */
+.drawer{background:linear-gradient(170deg,#5a1428,#3d0d1d 55%,#2c0812);color:#f7ead0;width:min(360px,90vw);padding:1.4rem 1.2rem 2rem;border-right:2px solid #c99b3f;box-shadow:8px 0 40px rgba(0,0,0,.45)}
+.drawer .logo-name{color:#f7ead0}.drawer .logo-mb{color:#e8c877}
+.drawer-close{color:#e8c877;font-size:1.3rem}
+.drawer-tag{color:#e8c877;text-align:left;border-bottom:1px solid rgba(232,200,119,.35);padding-bottom:1rem}
+.drawer-group{border:1px solid rgba(232,200,119,.28);border-radius:14px;padding:.9rem 1rem;margin:.8rem 0;background:rgba(255,255,255,.045);gap:.15rem}
+.drawer-style{color:#e8c877;font-size:1.12rem;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center}
+.drawer-style::after{content:"›";color:#c99b3f;font-size:1.3rem}
+.drawer-cat{color:#f3e8cf;padding:.45rem .2rem .45rem .8rem;border-top:1px solid rgba(232,200,119,.14);display:flex;justify-content:space-between}
+.drawer-cat::after{content:"›";color:rgba(232,200,119,.6)}
+.drawer-cat:active,.drawer-style:active{opacity:.7}
