@@ -1,0 +1,63 @@
+import Link from "next/link";
+import Image from "next/image";
+import Logo from "@/components/Logo";
+import ProductCard from "@/components/ProductCard";
+import { getCatalogue } from "@/lib/store";
+export default async function Home() {
+  const { styleGroups, categories, pieces } = await getCatalogue();
+  const featured = pieces.filter(p => p.featured);
+  const heroImgs = featured.map(p => p.media.find(m => m.kind === "image")).filter(Boolean).slice(0, 3);
+  const countIn = (catId: string) => pieces.filter(p => p.categoryId === catId).length;
+  return (
+    <>
+      <section className="hero">
+        <Logo light />
+        <h1>M.B.Jewellers</h1>
+        <p className="tagline">A Golden Promise for Lifetime</p>
+        <p>916 hallmark gold · Temple, Nakshi, Daily-Use Lightweight, Bridal, Men&apos;s &amp; Ladies Jewellery</p>
+        <div className="hero-stage" aria-hidden="true">
+          {heroImgs.map((m, i) => m && <Image key={m.id} src={m.url} alt="" width={420} height={540} className={`hero-card c${i}`} priority={i === 0} />)}
+        </div>
+        <div className="chips">
+          {styleGroups.map(g => <Link key={g.id} href={`/style/${g.slug}`}>{g.name}</Link>)}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Featured Designs</h2>
+        <p className="sub">Tap a design to see details and enquire on WhatsApp.</p>
+        <div className="grid">{featured.map(p => <ProductCard key={p.id} piece={p} />)}</div>
+      </section>
+
+      <section className="section">
+        <h2>Shop by Category</h2>
+        <div className="cat-grid">
+          {categories.map(c => (
+            <Link key={c.id} href={`/category/${c.slug}`} className="cat-tile">{c.name}
+              <small>{countIn(c.id)} design{countIn(c.id) === 1 ? "" : "s"}</small></Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>Why M.B.Jewellers</h2>
+        <div className="why">
+          <div><h3>A Golden Promise for Lifetime</h3><p>916 hallmark gold jewellery for every occasion — daily wear to bridal.</p></div>
+          <div><h3>Safe and Secure Delivery</h3><p>Pan-India prepaid orders, delivered through our trusted logistics partner. Shipping charges are confirmed on WhatsApp before payment.</p></div>
+          <div><h3>Enquire on WhatsApp</h3><p>See a design you like? Message us on 9448739514 and we will share price and details.</p></div>
+          <div><h3>Visit Our Shop</h3><p>32, Vivekananda Circle, Kuvempunagar, Mysore – 570023. Daily 10:00 AM – 8:30 PM.</p></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <h2>How to Enquire &amp; Order</h2>
+        <div className="why">
+          <div><h3>1. Choose a design</h3><p>Browse categories or search by name or code.</p></div>
+          <div><h3>2. WhatsApp us</h3><p>Tap the enquiry button — the design details reach us directly.</p></div>
+          <div><h3>3. Confirm &amp; pay</h3><p>We confirm price and availability on WhatsApp; prepaid orders are then packed with care.</p></div>
+          <div><h3>4. Safe delivery</h3><p>Safe and Secure Delivery across India through our trusted logistics partner.</p></div>
+        </div>
+      </section>
+    </>
+  );
+}
