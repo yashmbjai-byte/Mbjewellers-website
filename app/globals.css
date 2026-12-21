@@ -27,7 +27,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem;margin-top:1.4rem}
 .card{position:relative;background:#fff;border:1px solid #e8dcbc;border-radius:14px;padding:.7rem;box-shadow:0 6px 18px rgba(74,16,32,.07)}
 .card-img{display:block;position:relative;border-radius:10px;overflow:hidden;background:var(--champagne);aspect-ratio:1}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.card:hover .card-img img{transform:scale(1.06)}
+.card-img img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s}.card:hover .card-img img{transform:scale(1.06)}
 .placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--gold);gap:.4rem}
 .ph-mb{font-size:2.2rem;letter-spacing:.3em}.sold-badge{position:absolute;top:.6rem;left:.6rem;background:var(--maroon);color:#fff;padding:.2rem .7rem;border-radius:999px;font-size:.8rem}
 .card h3{margin:.7rem 0 .2rem;font-weight:600}.card-weight{margin:.1rem 0;color:var(--gold);font-weight:700}
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
 .btn.ghost{background:none;border:1px solid var(--gold);color:var(--maroon)}
 .back-btn{background:none;border:0;color:var(--maroon);font-size:1rem;padding:.4rem 0}
 .piece-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}@media(max-width:760px){.piece-layout{grid-template-columns:1fr}}
-.gallery-main{width:100%;border-radius:16px;border:1px solid #e3d3ac;aspect-ratio:1;object-fit:cover;background:var(--champagne)}
+.gallery-main{width:100%;height:auto;max-height:72vh;border-radius:16px;border:1px solid #e3d3ac;object-fit:contain;background:var(--champagne);display:block}
 .thumbs{display:flex;gap:.5rem;margin-top:.6rem}.thumbs button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;width:70px;height:70px;background:var(--champagne)}
 .thumbs button.on{border-color:var(--gold)}.thumbs img{width:100%;height:100%;object-fit:cover}
 .spec{border-top:1px solid #e3d3ac;padding:.55rem 0;display:flex;justify-content:space-between}
@@ -58,3 +58,5 @@ form.admin-form{display:grid;gap:.7rem;max-width:560px}form.admin-form label{dis
 form.admin-form input,form.admin-form select,form.admin-form textarea{padding:.55rem;border:1px solid #d8c491;border-radius:8px;font-family:inherit;background:#fff}
 table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid #e3d3ac;padding:.5rem;text-align:left;font-size:.92rem}
 .notice{background:#eef7ee;border:1px solid #9fce9f;padding:.7rem 1rem;border-radius:10px}
+
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:.7rem}.card{padding:.45rem}.card h3{font-size:.95rem}.section{padding:1.2rem .7rem}.site-header{padding:.35rem .6rem}.lotus{width:40px;height:19px}.logo-mb{font-size:1.05rem}.logo-name{font-size:.85rem}}
