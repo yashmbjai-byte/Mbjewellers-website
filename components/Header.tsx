@@ -70,7 +70,6 @@ export default function Header({ groups, categories, counts = {}, total = 0 }: {
           <a href="tel:+919448739514" className="drawer-row"><span>Call the Shop</span><span className="drawer-arrow">›</span></a>
           <a href="https://www.instagram.com/m.b.jewellers_mysore" target="_blank" rel="noreferrer" className="drawer-row"><span>Instagram @m.b.jewellers_mysore</span><span className="drawer-arrow">›</span></a>
           <a href="https://www.instagram.com/m.b.jewellers_" target="_blank" rel="noreferrer" className="drawer-row"><span>Instagram @m.b.jewellers_</span><span className="drawer-arrow">›</span></a>
-          <Link href="/admin/login" onClick={close} className="drawer-row"><span>Admin</span><span className="drawer-arrow">›</span></Link>
           <a href="https://wa.me/919448739514" target="_blank" rel="noreferrer" className="drawer-wa-btn">WHATSAPP US</a>
         </div>
       </aside>
