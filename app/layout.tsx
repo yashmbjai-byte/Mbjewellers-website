@@ -11,11 +11,13 @@ export const metadata: Metadata = {
 };
 export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { styleGroups, categories } = await getCatalogue();
+  const { styleGroups, categories, pieces } = await getCatalogue();
+  const counts: Record<string, number> = {};
+  for (const pc of pieces) counts[pc.categoryId] = (counts[pc.categoryId] || 0) + 1;
   return (
     <html lang="en"><body>
       <AuthHashRedirect />
-      <Header groups={styleGroups} categories={categories} />
+      <Header groups={styleGroups} categories={categories} counts={counts} total={pieces.length} />
       <main>{children}</main>
       <Footer />
     </body></html>
