@@ -11,7 +11,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   const go = useCallback((d: number) => setIdx(i => (i + d + n) % n), [n]);
   useEffect(() => {
     if (n < 2) return;
-    const t = setInterval(() => { if (Date.now() > pausedUntil.current) go(1); }, 3200);
+    const t = setInterval(() => { if (Date.now() > pausedUntil.current) go(1); }, 2000);
     return () => clearInterval(t);
   }, [go, n]);
   if (!n) return null;
