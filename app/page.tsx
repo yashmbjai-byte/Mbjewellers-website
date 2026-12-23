@@ -22,7 +22,7 @@ export default async function Home() {
         <p>916 hallmark gold · Temple, Nakshi, Daily-Use Lightweight, Bridal, Men&apos;s &amp; Ladies Jewellery</p>
         <HeroCarousel slides={heroSlides} />
         <div className="chips">
-          {styleGroups.map(g => <Link key={g.id} href={`/style/${g.slug}`}>{g.name}</Link>)}
+          {styleGroups.length ? styleGroups.map(g => <Link key={g.id} href={`/style/${g.slug}`}>{g.name}</Link>) : categories.map(c => <Link key={c.id} href={`/category/${c.slug}`}>{c.name}</Link>)}
         </div>
       </section>
 

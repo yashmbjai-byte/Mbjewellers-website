@@ -51,7 +51,7 @@ export default function Header({ groups, categories, counts = {}, total = 0 }: {
           <Link href="/about" onClick={close} className="drawer-row"><span>About M.B.Jewellers</span><span className="drawer-arrow">›</span></Link>
           <Link href="/visit" onClick={close} className="drawer-row"><span>Visit Shop</span><span className="drawer-arrow">›</span></Link>
 
-          <p className="drawer-section">SHOP BY STYLE</p>
+          <p className="drawer-section">SHOP BY CATEGORY</p>
           {groups.map(g => (
             <div key={g.id}>
               <Link href={`/style/${g.slug}`} onClick={close} className="drawer-row drawer-row-style">
@@ -65,6 +65,11 @@ export default function Header({ groups, categories, counts = {}, total = 0 }: {
             </div>
           ))}
 
+          {groups.length === 0 && categories.map(c => (
+            <Link key={c.id} href={`/category/${c.slug}`} onClick={close} className="drawer-row drawer-row-style">
+              <span>{c.name}</span><span className="drawer-count">{counts[c.id] || 0} designs ›</span>
+            </Link>
+          ))}
           <p className="drawer-section">CONNECT</p>
           <a href="https://wa.me/919448739514" target="_blank" rel="noreferrer" className="drawer-row"><span>WhatsApp — 9448739514</span><span className="drawer-arrow">›</span></a>
           <a href="tel:+919448739514" className="drawer-row"><span>Call the Shop</span><span className="drawer-arrow">›</span></a>
