@@ -30,7 +30,6 @@ export default function Gallery({ media, name }: { media: Media[]; name: string 
               ? <video className="gallery-main" src={m.url} controls playsInline />
               : <button className="gallery-imgbtn" onClick={() => openZoom(i)} aria-label="Tap to zoom">
                   <Image className="gallery-main" src={m.url} alt={name} width={1200} height={1200} priority={i === 0} />
-                  <span className="zoom-hint">Tap to zoom</span>
                 </button>}
           </div>
         ))}
