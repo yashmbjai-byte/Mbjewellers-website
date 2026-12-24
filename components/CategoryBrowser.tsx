@@ -12,7 +12,7 @@ export function filterPieces(pieces: PublicPiece[], sp: BrowserParams) {
   else list.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   return list;
 }
-const PAGE = 24;
+const PAGE = 12;
 export default function CategoryBrowser({ title, basePath, pieces, sp }: { title: string; basePath: string; pieces: PublicPiece[]; sp: BrowserParams }) {
   const all = filterPieces(pieces, sp);
   const page = Math.max(1, parseInt(sp.page || "1", 10) || 1);

@@ -50,7 +50,8 @@ export default async function Home() {
       <section className="section">
         <h2>Featured Designs</h2>
         <p className="sub">Tap a design to see details and enquire on WhatsApp.</p>
-        <div className="grid">{featured.map(p => <ProductCard key={p.id} piece={p} />)}</div>
+        <div className="grid">{featured.slice(0,12).map(p => <ProductCard key={p.id} piece={p} />)}</div>
+        <p style={{textAlign:"center",marginTop:"1.6rem"}}><Link className="btn gold" href="/search">View All Designs</Link></p>
       </section>
 
       <section className="section">
