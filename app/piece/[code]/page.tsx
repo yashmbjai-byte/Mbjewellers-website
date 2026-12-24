@@ -5,6 +5,7 @@ import Gallery from "@/components/Gallery";
 import ProductCard from "@/components/ProductCard";
 import BackButton from "@/components/BackButton";
 import WishlistButton from "@/components/WishlistButton";
+import ShareButton from "@/components/ShareButton";
 import { getCatalogue } from "@/lib/store";
 import { productUrl, weightLines, weightSummary, whatsappEnquiry } from "@/lib/format";
 
@@ -55,6 +56,7 @@ export default async function PiecePage({ params }: { params: Promise<{ code: st
             ) : (
               <a className="btn wa" href={whatsappEnquiry(piece)} target="_blank" rel="noreferrer">Enquire on WhatsApp</a>
             )}
+            <ShareButton code={piece.code} name={piece.name} weight={weightSummary(piece)} />
             <WishlistButton code={piece.code} />
           </p>
           <p>Pan-India prepaid orders · Safe and Secure Delivery through our trusted logistics partner. Shipping charges are confirmed on WhatsApp before payment.</p>

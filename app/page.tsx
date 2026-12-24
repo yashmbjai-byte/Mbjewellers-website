@@ -26,11 +26,6 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section">
-        <h2>Featured Designs</h2>
-        <p className="sub">Tap a design to see details and enquire on WhatsApp.</p>
-        <div className="grid">{featured.map(p => <ProductCard key={p.id} piece={p} />)}</div>
-      </section>
 
       <section className="section">
         <h2>Shop by Category</h2>
@@ -50,6 +45,12 @@ export default async function Home() {
             );
           })}
         </div>
+      </section>
+
+      <section className="section">
+        <h2>Featured Designs</h2>
+        <p className="sub">Tap a design to see details and enquire on WhatsApp.</p>
+        <div className="grid">{featured.map(p => <ProductCard key={p.id} piece={p} />)}</div>
       </section>
 
       <section className="section">

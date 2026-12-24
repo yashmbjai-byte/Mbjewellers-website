@@ -3,6 +3,8 @@ import Image from "next/image";
 import type { PublicPiece } from "@/lib/types";
 import { weightLines } from "@/lib/format";
 import WishlistButton from "./WishlistButton";
+import ShareButton from "./ShareButton";
+import { weightSummary } from "@/lib/format";
 export default function ProductCard({ piece }: { piece: PublicPiece }) {
   const img = piece.media.find(m => m.kind === "image");
   return (
@@ -12,7 +14,7 @@ export default function ProductCard({ piece }: { piece: PublicPiece }) {
           <span className="placeholder"><span className="ph-mb">MB</span><span>Photo coming soon</span></span>}
         {piece.status === "sold" && <span className="sold-badge">Sold</span>}
       </Link>
-      <WishlistButton code={piece.code} />
+      <WishlistButton code={piece.code} /><ShareButton code={piece.code} name={piece.name} weight={weightSummary(piece)} compact />
       <h3><Link href={`/piece/${encodeURIComponent(piece.code)}`}>{piece.name}</Link></h3>
       <p className="card-weight">{weightLines(piece).map(l => `${l.label} ${l.value}`).join(" · ")}</p>
       <p className="card-code">Code {piece.code}</p>

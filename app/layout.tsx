@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AuthHashRedirect from "@/components/auth-hash";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 import { getCatalogue } from "@/lib/store";
 export const metadata: Metadata = {
   title: "M.B.Jewellers — A Golden Promise for Lifetime",
@@ -16,7 +17,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   for (const pc of pieces) counts[pc.categoryId] = (counts[pc.categoryId] || 0) + 1;
   return (
     <html lang="en"><body>
-      <AuthHashRedirect />
+      <AuthHashRedirect /><AnalyticsTracker />
       <Header groups={styleGroups} categories={categories} counts={counts} total={pieces.length} />
       <main>{children}</main>
       <Footer />
