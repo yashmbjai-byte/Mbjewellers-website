@@ -10,7 +10,7 @@ export default function ProductCard({ piece }: { piece: PublicPiece }) {
   return (
     <article className="card">
       <Link href={`/piece/${encodeURIComponent(piece.code)}`} className="card-img">
-        {img ? <Image src={img.url} alt={piece.name} width={600} height={600} /> :
+        {img ? <Image src={img.url} alt={piece.name} width={600} height={600} sizes="(max-width:700px) 50vw, 320px" quality={70} /> :
           <span className="placeholder"><span className="ph-mb">MB</span><span>Photo coming soon</span></span>}
         {piece.status === "sold" && <span className="sold-badge">Sold</span>}
       </Link>

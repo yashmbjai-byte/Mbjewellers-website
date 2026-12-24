@@ -29,7 +29,7 @@ export default function Gallery({ media, name }: { media: Media[]; name: string 
             {m.kind === "video"
               ? <video className="gallery-main" src={m.url} controls playsInline />
               : <button className="gallery-imgbtn" onClick={() => openZoom(i)} aria-label="Tap to zoom">
-                  <Image className="gallery-main" src={m.url} alt={name} width={1200} height={1200} priority={i === 0} />
+                  <Image className="gallery-main" src={m.url} alt={name} width={1200} height={1200} sizes="(max-width:700px) 100vw, 640px" quality={75} priority={i === 0} />
                 </button>}
           </div>
         ))}

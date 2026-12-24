@@ -166,3 +166,5 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
   font-variant-numeric:lining-nums tabular-nums;letter-spacing:.01em}
 .card-weight{font-weight:700}.card-code{font-weight:600}
 .share-btn.compact{display:flex;align-items:center;justify-content:center}
+.skeleton-card{min-height:300px;background:linear-gradient(100deg,#f6ecd4 40%,#fffaf0 50%,#f6ecd4 60%);background-size:200% 100%;animation:mb-shimmer 1.2s infinite}
+@keyframes mb-shimmer{to{background-position:-200% 0}}

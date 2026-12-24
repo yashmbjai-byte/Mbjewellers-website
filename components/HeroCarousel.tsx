@@ -38,7 +38,7 @@ export default function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           return (
             <Link key={s.href + i} href={s.href} className={`cf-card ${cls}`}
               onClick={e => { if (d !== 0) { e.preventDefault(); setIdx(i); pausedUntil.current = Date.now() + 6000; } }}>
-              <Image src={s.url} alt={s.label} width={560} height={700} priority={i === 0} />
+              <Image src={s.url} alt={s.label} width={560} height={700} sizes="(max-width:700px) 75vw, 360px" quality={72} priority={i === 0} />
               {d === 0 && <span className="hero-slide-label">{s.label}</span>}
             </Link>
           );

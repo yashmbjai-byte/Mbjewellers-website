@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { unstable_cache } from "next/cache";
 import type { AdminData, AdminPiece, Catalogue, PublicPiece } from "./types";
 import { seedAdminData } from "./seed";
 import { anonClient, serviceClient, supabaseConfigured } from "./supabase";
@@ -23,7 +24,7 @@ function mapPiece(r: any, media: any[]): PublicPiece {
 const mapGroup = (r: any) => ({ id: r.id, name: r.name, slug: r.slug, sortOrder: r.sort_order, visible: r.visible });
 const mapCat = (r: any) => ({ id: r.id, name: r.name, slug: r.slug, styleGroupId: r.style_group_id, coverImage: r.cover_image, sortOrder: r.sort_order, visible: r.visible });
 
-export async function getCatalogue(): Promise<Catalogue> {
+async function fetchCatalogue(): Promise<Catalogue> {
   if (isDemo()) {
     const d = demoStore();
     return { styleGroups: d.styleGroups.filter(x => x.visible), categories: d.categories.filter(x => x.visible),
@@ -75,4 +76,9 @@ export async function logActivity(actor: string, action: string, detail: string)
   const entry = { id: crypto.randomUUID(), actor, action, detail, createdAt: new Date().toISOString() };
   if (isDemo()) { demoStore().activity.unshift(entry); return; }
   await serviceClient().from("activity_log").insert({ actor, action, detail });
+}
+
+const cachedCatalogue = unstable_cache(fetchCatalogue, ["mb-catalogue"], { revalidate: 30 });
+export async function getCatalogue(): Promise<Catalogue> {
+  return isDemo() ? fetchCatalogue() : cachedCatalogue();
 }
