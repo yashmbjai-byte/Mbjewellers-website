@@ -17,7 +17,7 @@ const toPublic = (p: AdminPiece): PublicPiece => {
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function mapPiece(r: any, media: any[]): PublicPiece {
   return { id: r.id, code: r.code, name: r.name, categoryId: r.category_id, status: r.status, purity: r.purity,
-    grossWeight: r.gross_weight, lessWeight: r.less_weight, netWeight: Number(r.net_weight), featured: r.featured,
+    grossWeight: r.gross_weight, lessWeight: r.less_weight, netWeight: Number(r.net_weight), featured: r.featured, details: r.details ?? null,
     media: media.filter(m => m.piece_id === r.id).map(m => ({ id: m.id, url: m.url, kind: m.kind, sortOrder: m.sort_order })),
     createdAt: r.created_at };
 }

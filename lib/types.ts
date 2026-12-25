@@ -6,7 +6,7 @@ export interface Media { id: string; url: string; kind: "image" | "video"; sortO
 export interface PublicPiece {
   id: string; code: string; name: string; categoryId: string; status: PieceStatus;
   purity: string; grossWeight: number | null; lessWeight: number | null; netWeight: number;
-  featured: boolean; media: Media[]; createdAt: string;
+  featured: boolean; details?: string | null; media: Media[]; createdAt: string;
 }
 /** Admin-only record. partyName / stoneCharges must never reach customer pages or APIs. */
 export interface AdminPiece extends PublicPiece {

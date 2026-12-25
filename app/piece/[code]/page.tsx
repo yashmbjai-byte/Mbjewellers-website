@@ -46,6 +46,7 @@ export default async function PiecePage({ params }: { params: Promise<{ code: st
           {cat && <div className="spec"><span>Category</span><Link href={`/category/${cat.slug}`}>{cat.name}</Link></div>}
           <div className="spec"><span>Purity</span><strong>{piece.purity} (916 hallmark)</strong></div>
           {weightLines(piece).map(l => <div className="spec" key={l.label}><span>{l.label}</span><strong>{l.value}</strong></div>)}
+          {piece.details?.split("\n").filter(Boolean).map(line => { const [label,...rest]=line.split(" - "); return <div className="spec" key={line}><span>{label}</span><strong>{rest.join(" - ")}</strong></div>; })}
           <div className="spec"><span>Status</span><strong>{sold ? "Sold" : "Available"}</strong></div>
           <p style={{ display: "flex", gap: ".7rem", flexWrap: "wrap", marginTop: "1.4rem", position: "relative" }}>
             {sold ? (

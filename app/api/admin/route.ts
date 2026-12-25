@@ -11,7 +11,7 @@ const pieceSchema = z.object({
   purity: z.string().trim().min(1).max(10), grossWeight: z.number().positive().nullable(),
   lessWeight: z.number().nonnegative().nullable(), netWeight: z.number().positive(),
   featured: z.boolean(), media: z.array(z.object({ url: z.string().max(2000), kind: z.enum(["image","video"]) })).max(20),
-  partyName: z.string().max(120).nullable(), stoneCharges: z.number().nonnegative().nullable(),
+  details: z.string().max(1000).nullable().optional(), partyName: z.string().max(120).nullable(), stoneCharges: z.number().nonnegative().nullable(),
 });
 const bodySchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("upsertPiece"), piece: pieceSchema }),
@@ -102,7 +102,7 @@ async function supabaseAction(b: Body) {
     case "upsertPiece": {
       const row = { code: b.piece.code, name: b.piece.name, category_id: b.piece.categoryId, status: b.piece.status,
         purity: b.piece.purity, gross_weight: b.piece.grossWeight, less_weight: b.piece.lessWeight, net_weight: b.piece.netWeight,
-        featured: b.piece.featured, party_name: b.piece.partyName, stone_charges: b.piece.stoneCharges, deleted_at: null };
+        featured: b.piece.featured, details: b.piece.details ?? null, party_name: b.piece.partyName, stone_charges: b.piece.stoneCharges, deleted_at: null };
       const res = b.piece.id
         ? await sb.from("pieces").update(row).eq("id", b.piece.id).select("id").single()
         : await sb.from("pieces").insert(row).select("id").single();

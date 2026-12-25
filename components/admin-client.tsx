@@ -21,7 +21,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
     status: piece?.status ?? "available", purity: piece?.purity ?? "91.6",
     grossWeight: piece?.grossWeight?.toString() ?? "", lessWeight: piece?.lessWeight?.toString() ?? "",
     netWeight: piece?.netWeight?.toString() ?? "", featured: piece?.featured ?? false,
-    partyName: piece?.partyName ?? "", stoneCharges: piece?.stoneCharges?.toString() ?? "",
+    details: piece?.details ?? "", partyName: piece?.partyName ?? "", stoneCharges: piece?.stoneCharges?.toString() ?? "",
   });
   const [media, setMedia] = useState<{ url: string; kind: "image" | "video" }[]>(
     (piece?.media ?? []).map(m => ({ url: m.url, kind: m.kind })));
@@ -81,7 +81,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
       await adminAction({ action: "upsertPiece", piece: { id: piece?.id, code: f.code, name: f.name, categoryId: f.categoryId,
         status: f.status, purity: f.purity, grossWeight: numOrNull(f.grossWeight), lessWeight: numOrNull(f.lessWeight),
         netWeight: Number(f.netWeight), featured: f.featured, media: mediaRef.current,
-        partyName: f.partyName.trim() || null, stoneCharges: numOrNull(f.stoneCharges) } });
+        details: f.details.trim() || null, partyName: f.partyName.trim() || null, stoneCharges: numOrNull(f.stoneCharges) } });
       setMsg("Piece saved."); router.refresh();
       if (!piece) router.push(`/admin/piece/${encodeURIComponent(f.code)}`);
     } catch (err) { setMsg(err instanceof Error ? err.message : "Failed"); }
@@ -103,6 +103,7 @@ export function PieceForm({ piece, categories, presetCategoryId }: { piece?: Adm
       <label>Weight / Net Weight (g) *<input required type="number" step="0.001" min="0" value={f.netWeight} onChange={e => set("netWeight", e.target.value)} /></label>
       <label>Gross Weight (g) — optional, only if different<input type="number" step="0.001" min="0" value={f.grossWeight} onChange={e => set("grossWeight", e.target.value)} /></label>
       <label>Less Weight (g) — optional<input type="number" step="0.001" min="0" value={f.lessWeight} onChange={e => set("lessWeight", e.target.value)} /></label>
+      <label>Additional details (shown to customers, one per line)<textarea rows={3} value={f.details} onChange={e => set("details", e.target.value)} placeholder={"Dial Price - ₹3,145/-\nLength - 9 inches"} /></label>
       <label><span><input type="checkbox" checked={f.featured} onChange={e => set("featured", e.target.checked)} /> Featured on home page</span></label>
       <fieldset>
         <legend>Product photos &amp; video — these show to customers</legend>
